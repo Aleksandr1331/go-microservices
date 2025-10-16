@@ -1,0 +1,143 @@
+info:
+  contact: { }
+  version:
+  title:
+paths:
+  /files:
+    get:
+      description: Возвращает массив информации о файлах
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            items:
+              additionalProperties: true
+              type: object
+            type: array
+        "500":
+          description: Internal Server Error
+          schema:
+            type: string
+      summary: Получает список всех файлов
+      tags:
+      - files
+    post:
+      consumes:
+      - multipart/form-data
+      description: Принимает multipart/form-data и сохраняет файл
+      parameters:
+      - description: Файл для загрузки
+        in: formData
+        name: file
+        required: true
+        type: file
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            additionalProperties: true
+            type: object
+        "400":
+          description: Bad Request
+          schema:
+            type: string
+        "500":
+          description: Internal Server Error
+          schema:
+            type: string
+      summary: Загружает файл
+      tags:
+      - files
+  /files/{name}:
+    delete:
+      description: Удаляет файл по имени
+      parameters:
+      - description: Имя файла
+        in: path
+        name: name
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+        "500":
+          description: Internal Server Error
+          schema:
+            type: string
+      summary: Удаляет файл
+      tags:
+      - files
+    get:
+      description: Возвращает файл по имени
+      parameters:
+      - description: Имя файла
+        in: path
+        name: name
+        required: true
+        type: string
+      produces:
+      - application/octet-stream
+      responses:
+        "200":
+          description: OK
+          schema:
+            type: file
+        "404":
+          description: Not Found
+          schema:
+            type: string
+        "500":
+          description: Internal Server Error
+          schema:
+            type: string
+      summary: Скачивает файл
+      tags:
+      - files
+  /files/rename:
+    put:
+      consumes:
+      - application/json
+      description: Меняет имя файла на новое
+      parameters:
+      - description: Текущее имя файла
+        in: body
+        name: old_name
+        required: true
+        schema:
+          type: string
+      - description: Новое имя файла
+        in: body
+        name: new_name
+        required: true
+        schema:
+          type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            additionalProperties: true
+            type: object
+        "400":
+          description: Bad Request
+          schema:
+            type: string
+        "500":
+          description: Internal Server Error
+          schema:
+            type: string
+      summary: Переименовывает файл
+      tags:
+      - files
+swagger: "2.0"
